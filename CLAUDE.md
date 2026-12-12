@@ -38,3 +38,5 @@ background runner hangs on mongodb-memory-server)
 
 ## Plan
 - docs/plan/criticseven-modernization-plan.md
+
+Team roles, flow and the 7-field brief format are in [TEAM.md](TEAM.md) and [BRIEF.md](BRIEF.md).

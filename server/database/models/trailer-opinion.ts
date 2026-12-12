@@ -1,6 +1,7 @@
 import mongoose, { Schema } from 'mongoose'
 
 export interface TrailerOpinionDocument extends mongoose.Document {
+	id: string
 	userId: mongoose.Types.ObjectId
 	// TMDB's own numeric movie id — see the matching comment on
 	// server/database/models/review.ts for why this isn't a local Movie ref.

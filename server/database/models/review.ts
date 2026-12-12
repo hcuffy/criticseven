@@ -1,6 +1,7 @@
 import mongoose, { Schema } from 'mongoose'
 
 export interface ReviewDocument extends mongoose.Document {
+	id: string
 	userId: mongoose.Types.ObjectId
 	// TMDB's own numeric movie id, not a local Movie ObjectId — nothing in
 	// this codebase creates local Movie documents from TMDB data yet, and

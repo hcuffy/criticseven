@@ -81,7 +81,7 @@ export async function getPosterUrl(tmdbImagePath: string | null): Promise<string
 		const cacheEntry = await ImageCache.findOneAndUpdate(
 			{ tmdbImagePath },
 			{ $setOnInsert: { tmdbImagePath, cloudflareImageUrl } },
-			{ upsert: true, new: true }
+			{ upsert: true, returnDocument: 'after' }
 		)
 
 		return cacheEntry.cloudflareImageUrl

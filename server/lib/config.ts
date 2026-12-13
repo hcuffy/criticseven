@@ -8,7 +8,7 @@ export async function getConfig(): Promise<ConfigDocument> {
 	const config = await Config.findOneAndUpdate(
 		{ singletonKey: 'singleton' },
 		{ $setOnInsert: { singletonKey: 'singleton' } },
-		{ upsert: true, new: true }
+		{ upsert: true, returnDocument: 'after' }
 	)
 
 	return config

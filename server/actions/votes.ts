@@ -143,7 +143,7 @@ export const castVote = async(request: Request, response: Response, next: NextFu
 		const vote = await Vote.findOneAndUpdate(
 			{ voterId, targetType, targetId },
 			{ voteValue, voterWeightAtVote, createdAt: new Date() },
-			{ upsert: true, new: true, setDefaultsOnInsert: true }
+			{ upsert: true, returnDocument: 'after', setDefaultsOnInsert: true }
 		)
 
 		// delta is this vote's full current contribution, not an incremental
